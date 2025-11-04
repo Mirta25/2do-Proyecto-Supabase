@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>🚗 Lista de Autos - Supabase</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h1 { color: #222; }
+    ul { list-style-type: none; padding: 0; }
+    li { padding: 8px; margin-bottom: 4px; background-color: #f3f3f3; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <h1>🚗 Lista de Autos</h1>
+  <ul id="lista"></ul>
+
+  <!-- 🔹 Importar Supabase JS correctamente -->
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // 🔹 Conexión con tu proyecto Supabase
+    const SUPABASE_URL = 'https://dvbynzatniheuetowrts.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR2YnluemF0bmloZXVldG93cnRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4ODQyNDIsImV4cCI6MjA3NjQ2MDI0Mn0.3nN2GrwK5KW8lgUt_b-DOGBTpYGMtK2EBXkBbU2-wAU';
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // 🔹 Función para mostrar los datos de la tabla "autos"
+    async function mostrarAutos() {
+      const { data, error } = await supabase.from('autos').select('*');
+
+      if (error) {
+        console.error('Error al obtener los datos:', error.message);
+        return;
+      }
+
+      const lista = document.getElementById('lista');
+      lista.innerHTML = '';
+
+      if (!data || data.length === 0) {
+        lista.innerHTML = '<li>No hay autos cargados.</li>';
+        return;
+      }
+
+      data.forEach(auto => {
+        const item = document.createElement('li');
+        item.textContent = `${auto.marca} ${auto.modelo}`;
+        lista.appendChild(item);
+      });
+    }
+
+    mostrarAutos();
+  </script>
+</body>
+</html>
+
+
+
